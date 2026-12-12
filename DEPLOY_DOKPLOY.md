@@ -123,8 +123,17 @@ En el panel de Dokploy el servicio debe aparecer como **Running / healthy** (el 
 
 ## Actualizaciones y mantenimiento
 
-- **Nuevos cambios**: haz `git push` y pulsa **Deploy** en Dokploy (o activa **Auto Deploy** con un webhook de GitHub).
-- **Logs**: pestaña **Logs** de la aplicación (equivale a `docker logs kalopsia-qr`).
+- **Nuevos cambios**: haz `git push` y Dokploy despliega solo (webhook `push` ya configurado). Si el webhook falla, pulsa **Deploy** en la app.
+- **Cache de Cloudflare**: la zona reescribe el `Cache-Control` de CSS y JS a `max-age=14400`, así que un cambio puede tardar hasta 4 horas en verse. Tras desplegar, purga la cache (Cloudflare → Caching → Purge) o purga por API:
+
+  ```bash
+  curl -X POST "https://api.cloudflare.com/client/v4/zones/$ZONE_ID/purge_cache" \
+    -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \
+    -H "Content-Type: application/json" \
+    --data '{"files":["https://kalopsia.codidevs.com/styles.css","https://kalopsia.codidevs.com/qr.js"]}'
+  ```
+
+- **Logs**: pestaña **Logs** de la aplicación (equivale a `docker logs app-transmit-haptic-panel-tqyo3c`).
 - **Terminal**: pestaña **Terminal** para depurar dentro del contenedor.
 - **Rollback**: pestaña **Deployments**, elige una build anterior y redeploy.
 
