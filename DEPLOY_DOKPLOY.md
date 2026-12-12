@@ -1,6 +1,19 @@
 # Despliegue en VPS con Dokploy
 
-Guía para publicar la web estática de **Kalopsia** (landing + estudio de QR) en un VPS con [Dokploy](https://dokploy.com). La app corre en un contenedor Nginx **sin privilegios** escuchando en el puerto interno **8080**; Dokploy/Traefik se encarga de HTTPS y del dominio.
+Guía para publicar la web estática de **Kalopsia** (landing + estudio de QR) en un VPS con [Dokploy](https://dokploy.com). La app corre en un contenedor Nginx **sin privilegios** escuchando en el puerto interno **8080**; Dokploy/Traefik se encarga del ruteo y del dominio.
+
+## Estado del despliegue
+
+| Dato | Valor |
+| --- | --- |
+| URL pública | `https://kalopsia.codidevs.com` (landing) y `https://kalopsia.codidevs.com/qr` (generador de QR) |
+| Repositorio | `https://github.com/VxGM/kalopsia-qr` (rama `main`) |
+| App en Dokploy | Proyecto `CodidevsPage` → entorno `production` → app `Kalopsia` |
+| Puerto interno | `8080` (contenedor Nginx sin privilegios, usuario `101`) |
+| TLS | Cloudflare termina HTTPS (zona en modo *Flexible*), igual que el resto de apps del VPS |
+| Auto-deploy | Webhook `push` de GitHub → `POST /api/deploy/<refreshToken>` de Dokploy |
+
+> **Cloudflare en modo Flexible:** si pones `https: true` en el dominio de Dokploy, Traefik redirige HTTP→HTTPS y Cloudflare, que habla HTTP al origen, provoca un bucle de redirecciones. En este VPS el dominio va con `https: false` y el certificado lo entrega Cloudflare. Para TLS de extremo a extremo hay que cambiar la zona a *Full (strict)* y emitir certificados válidos en el origen.
 
 ## Archivos que se despliegan
 
