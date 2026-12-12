@@ -1,41 +1,41 @@
 # Design
 
 ## Theme
-Fanzine fotocopiado: papel de oficina frío, tinta negra y un rojo de risografía. Sin vidrio, sin brillos, sin gradientes suaves. Superficies planas, bordes duros, sombras sólidas desplazadas y marcas de registro fuera de eje.
+Cabina de arcade en penumbra. Negro casi puro, rojo de neón de la casa y blanco de contraste. Superficies planas con esquinas cortadas, marcos de HUD, rejilla tenue y scanlines de CRT.
 
 ## Color
 | Token | Valor | Uso |
 | --- | --- | --- |
-| `--paper` | `oklch(0.945 0.004 250)` | Fondo base |
-| `--paper-sheet` | `oklch(0.968 0.003 250)` | Bloques y recortes |
-| `--ink` | `oklch(0.18 0 0)` | Texto y bordes |
-| `--ink-soft` | `oklch(0.43 0 0)` | Texto secundario (≥4.5:1 sobre papel) |
-| `--spot` | `oklch(0.55 0.19 30)` | Rojo risografía, relleno de acentos |
-| `--spot-deep` | `oklch(0.47 0.17 28)` | Rojo para texto (≥4.5:1) |
+| `--void` | `#050506` | Fondo base |
+| `--panel` | `#0b0b0d` | Filas y paneles |
+| `--line` | `rgba(255,255,255,.16)` | Bordes y rejilla |
+| `--ink` | `#f2f2f2` | Texto principal |
+| `--muted` | `#9a9aa2` | Texto secundario (≥4.5:1 sobre negro) |
+| `--red` | `#f20201` | Acento y relleno de selección (rojo exacto del logo) |
+| `--red-deep` | `#b30100` | Sombra y degradados del acento |
 
-Estrategia: **drenched** en papel, con el rojo como única tinta de acento. El negro nunca es `#000` puro: tinta sobre papel tiene cuerpo.
+Textos sobre rojo van en negro (4.6:1). El rojo sobre negro también pasa AA (4.6:1).
 
 ## Typography
-- Display: **Staatliches** (`400`) para el nombre y titulares; condensada, de afiche, siempre mayúsculas.
-- Texto: **Archivo** (`400/500/700`) para párrafos, etiquetas de enlace y metadatos.
-- Máquina de escribir: **Special Elite** (`400`) para sellos, pies y metadatos.
+- Display: **Squada One** para números de menú, cifras y titulares.
+- UI: **Chakra Petch** (`400/500/600/700`) para cuerpo, etiquetas de HUD y nombres de canal.
 
-Escala fluida con ratio ≥1.25. h1 `clamp(3.4rem, 15vw, 5.75rem)`, `letter-spacing: 0.005em`. Cuerpo máximo 34ch centrado.
+Escala: HUD `0.68rem` con tracking `.18em`; título de canal `1.25rem`; números `1.9rem`. Cuerpo máximo 42ch.
 
-## Spacing & Layout
-Escala 4/8/12/16/24/32/48/72. Una sola columna, máx. 560px, composición de collage: foto recortada y rotada, cinta en las esquinas, sello rojo superpuesto y dos bloques de enlace a todo el ancho.
+## Layout
+Una columna, máx. 560px, centrada. Orden: HUD superior, placa del logo, tarjeta de jugador con la foto, línea de instrucción, menú de tres canales, pie. Espaciado fluido `clamp()`.
 
 ## Components
-- **Sello**: caja roja rotada -3°, Staatliches, texto blanco, sombra dura de 2px.
-- **Recorte**: hoja blanca con relleno, borde 1px y rotación ligera; cinta translúcida en las esquinas superiores.
-- **Bloque enlace**: borde 2px tinta, sombra sólida `6px 6px 0`, icono de marca, título Archivo 700 y metadato. Hover: se levanta 2px; active: se hunde.
-- **Colofón**: regla superior y línea de máquina de escribir.
+- **Placa de logo**: contenedor rojo `#f20201` con el logo en `object-fit: cover` a `1424 / 332`, fundido con el fondo de la imagen.
+- **Tarjeta de jugador**: foto a `4 / 3` con filtro monocromo, marco de 1px, esquinas de HUD y etiqueta roja "P1".
+- **Fila de menú**: número Squada, icono, nombre y subtítulo; borde superior de 1px; al seleccionar se rellena de rojo con texto negro y esquina cortada.
+- **HUD**: línea superior con punto rojo palpitante y metadatos a la derecha.
 
 ## Motion
-Entradas tipo "estampado": `translate` de 9px a 0 con `cubic-bezier(.16,1,.3,1)`, escalonadas 60–80ms. Sin opacidad animada para que el contenido nunca dependa de la animación. `prefers-reduced-motion` desactiva todo.
+Entrada escalonada desde abajo (`translate` + `clip-path`), 60–80ms entre filas, sin animar opacidad. Punto "live" con pulso suave. Hover de fila con desplazamiento de 2px. `prefers-reduced-motion` desactiva todo.
 
 ## Imagery
-Foto real de la banda (`public/assets/kalopsia-band.jpg`) tratada con `contrast(1.05) saturate(.92)`, enmarcada como recorte pegado. Sin ilustraciones generadas.
+Foto real `public/assets/Foto-Kalopsia.jpeg` en monocromo con `contrast(1.08)` y viñeta roja sutil. Logo real `public/assets/Logo-Kalopsia.jpeg` sobre placa roja.
 
 ## Print asset
-El QR impreso se genera fuera de la web (`qr/kalopsia-qr.png` con zona de silencio de 4 módulos y `qr/kalopsia-qr.svg` vectorial), negro puro sobre blanco para máxima fiabilidad de escaneo.
+El QR impreso se genera fuera de la web (`qr/kalopsia-qr.png` y `.svg`), negro sobre blanco, con zona de silencio de 4 módulos.

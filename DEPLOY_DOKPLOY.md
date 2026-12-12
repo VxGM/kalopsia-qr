@@ -102,7 +102,7 @@ Resultado esperado:
 
 - `/health` → `HTTP/2 200`, `content-type: text/plain`, cuerpo `ok`.
 - `/` → `200` con `content-security-policy`, `x-frame-options: DENY`, `x-content-type-options: nosniff`.
-- `/assets/kalopsia-band.jpg` → `cache-control: public, max-age=31536000, immutable`.
+- `/assets/Foto-Kalopsia.jpeg` → `cache-control: public, max-age=31536000, immutable`.
 - HTML/CSS → `cache-control: no-cache, must-revalidate` y `content-encoding: gzip` si el cliente envía `Accept-Encoding: gzip`.
 
 En el panel de Dokploy el servicio debe aparecer como **Running / healthy** (el healthcheck consulta `http://127.0.0.1:8080/health` dentro del contenedor).
