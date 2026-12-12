@@ -13,7 +13,13 @@
   const btnDownloadPng = document.getElementById('btn-download-png');
   const btnDownloadSvg = document.getElementById('btn-download-svg');
 
-  let currentTheme = 'dark';
+  const INK = '#121212';
+  const SPOT = '#c83122';
+  const SPOT_DEEP = '#a51f1b';
+  const PAPER = '#ebedef';
+  const PAPER_SHEET = '#f3f5f6';
+
+  let currentTheme = 'riso';
   let currentQr = null;
 
   function getDefaultUrl() {
@@ -21,7 +27,7 @@
     if (origin && origin !== 'null' && !origin.startsWith('file:')) {
       return origin + '/';
     }
-    return 'https://kalopsia.tudominio.com/';
+    return 'https://kalopsia.codidevs.com/';
   }
 
   function sanitizeUrl(raw) {
@@ -44,7 +50,6 @@
   }
 
   function buildQrMatrix(text) {
-    // Type 0 = auto-detect version, 'H' = highest error correction (30%)
     const qr = window.qrcode(0, 'H');
     qr.addData(text);
     qr.make();
@@ -87,7 +92,7 @@
 
     try {
       currentQr = buildQrMatrix(targetUrl);
-      drawQrToCanvas(qrCanvas, currentQr, 440, '#070709', '#FFFFFF', 2);
+      drawQrToCanvas(qrCanvas, currentQr, 440, INK, '#FFFFFF', 2);
     } catch (_err) {
       showStatus('La URL es demasiado larga para generar el QR.');
     }
@@ -109,11 +114,11 @@
   function downloadQrPng() {
     if (!currentQr) return;
     const exportCanvas = document.createElement('canvas');
-    drawQrToCanvas(exportCanvas, currentQr, 1200, '#070709', '#FFFFFF', 4);
+    drawQrToCanvas(exportCanvas, currentQr, 1200, INK, '#FFFFFF', 4);
     exportCanvas.toBlob(function (blob) {
       if (blob) {
         triggerDownload(blob, 'kalopsia-qr-1200px.png');
-        showStatus('QR PNG (1200×1200) descargado.');
+        showStatus('QR PNG 1200×1200 descargado.');
       }
     }, 'image/png');
   }
@@ -139,7 +144,7 @@
       '<?xml version="1.0" encoding="UTF-8"?>',
       '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + total + ' ' + total + '" shape-rendering="crispEdges">',
       '<rect width="100%" height="100%" fill="#FFFFFF"/>',
-      '<g fill="#070709">' + rects.join('') + '</g>',
+      '<g fill="' + INK + '">' + rects.join('') + '</g>',
       '</svg>'
     ].join('');
 
@@ -148,108 +153,122 @@
     showStatus('QR SVG vectorial descargado.');
   }
 
-  function downloadPosterPng() {
+  function drawHalftone(ctx, width, height) {
+    ctx.fillStyle = 'rgba(20, 20, 20, 0.07)';
+    for (let y = 0; y < height; y += 7) {
+      const shift = (y / 7) % 2 === 0 ? 0 : 3.5;
+      for (let x = shift; x < width; x += 7) {
+        ctx.fillRect(x, y, 1.2, 1.2);
+      }
+    }
+  }
+
+  function drawPoster() {
     if (!currentQr) return;
 
     const width = 1080;
     const height = 1350;
+    const isRiso = currentTheme === 'riso';
+    const subtitle = (subtitleInput.value || 'EN VIVO · ESCANEA Y ESCUCHA').trim().toUpperCase();
+
     const canvas = document.createElement('canvas');
     canvas.width = width;
     canvas.height = height;
     const ctx = canvas.getContext('2d');
 
-    const isDark = currentTheme === 'dark';
-    const subtitle = (subtitleInput.value || 'EN VIVO · ESCANEA Y ESCUCHA').trim().toUpperCase();
-
-    // Background
-    if (isDark) {
-      const grad = ctx.createLinearGradient(0, 0, 0, height);
-      grad.addColorStop(0, '#13131b');
-      grad.addColorStop(0.5, '#09090d');
-      grad.addColorStop(1, '#070709');
-      ctx.fillStyle = grad;
-      ctx.fillRect(0, 0, width, height);
-
-      // Crimson stage spotlight glow
-      const glow = ctx.createRadialGradient(width / 2, 180, 40, width / 2, 180, 620);
-      glow.addColorStop(0, 'rgba(225, 29, 72, 0.34)');
-      glow.addColorStop(0.6, 'rgba(225, 29, 72, 0.06)');
-      glow.addColorStop(1, 'rgba(7, 7, 9, 0)');
-      ctx.fillStyle = glow;
-      ctx.fillRect(0, 0, width, height);
-    } else {
-      ctx.fillStyle = '#FFFFFF';
-      ctx.fillRect(0, 0, width, height);
+    // Papel
+    ctx.fillStyle = isRiso ? PAPER : '#FFFFFF';
+    ctx.fillRect(0, 0, width, height);
+    if (isRiso) {
+      drawHalftone(ctx, width, height);
     }
 
-    // Outer poster frame
-    ctx.strokeStyle = isDark ? 'rgba(225, 29, 72, 0.55)' : '#070709';
-    ctx.lineWidth = isDark ? 6 : 10;
-    ctx.strokeRect(42, 42, width - 84, height - 84);
+    // Marco de imprenta
+    ctx.strokeStyle = INK;
+    ctx.lineWidth = 8;
+    ctx.strokeRect(44, 44, width - 88, height - 88);
 
-    // Band title
+    // Metadato superior
     ctx.textAlign = 'center';
-    ctx.fillStyle = isDark ? '#F4F1EA' : '#070709';
-    ctx.font = '800 116px "Syne", sans-serif';
-    ctx.fillText('KALOPSIA', width / 2, 205);
+    ctx.fillStyle = isRiso ? SPOT_DEEP : INK;
+    ctx.font = '400 22px "Special Elite", "Courier New", monospace';
+    ctx.fillText('MANTA · ECUADOR', width / 2, 108);
 
-    // Subtitle
-    ctx.fillStyle = '#E11D48';
-    ctx.font = '700 28px "Space Mono", monospace';
-    ctx.fillText(subtitle, width / 2, 268);
+    // Cabecera con registro desplazado
+    ctx.font = '400 170px "Staatliches", "Arial Narrow", sans-serif';
+    if (isRiso) {
+      ctx.fillStyle = SPOT;
+      ctx.fillText('KALOPSIA', width / 2 + 7, 286);
+    }
+    ctx.fillStyle = INK;
+    ctx.fillText('KALOPSIA', width / 2, 280);
 
-    // White rounded container for QR
+    // Subtítulo del evento
+    ctx.fillStyle = isRiso ? SPOT_DEEP : INK;
+    ctx.font = '400 28px "Special Elite", "Courier New", monospace';
+    ctx.fillText(subtitle, width / 2, 338);
+
+    if (isRiso) {
+      ctx.fillStyle = SPOT;
+      ctx.fillRect(width / 2 - 90, 358, 180, 6);
+    }
+
+    // Caja blanca del QR
     const boxSize = 700;
     const boxX = (width - boxSize) / 2;
-    const boxY = 335;
-    const radius = 36;
+    const boxY = 404;
 
     ctx.fillStyle = '#FFFFFF';
-    ctx.beginPath();
-    ctx.roundRect(boxX, boxY, boxSize, boxSize, radius);
-    ctx.fill();
+    ctx.fillRect(boxX, boxY, boxSize, boxSize);
+    ctx.strokeStyle = INK;
+    ctx.lineWidth = 4;
+    ctx.strokeRect(boxX, boxY, boxSize, boxSize);
 
-    if (!isDark) {
-      ctx.strokeStyle = '#070709';
-      ctx.lineWidth = 4;
-      ctx.stroke();
-    }
-
-    // Draw high-res QR inside container
     const qrOffscreen = document.createElement('canvas');
-    drawQrToCanvas(qrOffscreen, currentQr, 620, '#070709', '#FFFFFF', 2);
+    drawQrToCanvas(qrOffscreen, currentQr, 620, INK, '#FFFFFF', 2);
     ctx.drawImage(qrOffscreen, boxX + 40, boxY + 40, 620, 620);
 
-    // Footer text
-    ctx.fillStyle = isDark ? '#F4F1EA' : '#070709';
-    ctx.font = '700 34px "Plus Jakarta Sans", sans-serif';
-    ctx.fillText('ESCANEA CON TU CÁMARA', width / 2, 1135);
+    // Pie
+    ctx.textAlign = 'center';
+    ctx.fillStyle = INK;
+    ctx.font = '700 34px "Archivo", "Helvetica Neue", sans-serif';
+    ctx.fillText('ESCANEA CON TU CÁMARA', width / 2, 1184);
 
-    ctx.fillStyle = isDark ? '#9E9AA8' : '#3F3D46';
-    ctx.font = '700 26px "Space Mono", monospace';
-    ctx.fillText('SPOTIFY  ·  INSTAGRAM (@kalopsia_lpm)', width / 2, 1198);
+    ctx.fillStyle = isRiso ? SPOT_DEEP : INK;
+    ctx.font = '400 24px "Special Elite", "Courier New", monospace';
+    ctx.fillText('SPOTIFY · INSTAGRAM (@kalopsia_lpm)', width / 2, 1238);
 
     canvas.toBlob(function (blob) {
       if (blob) {
-        triggerDownload(blob, 'kalopsia-poster-qr-' + currentTheme + '.png');
-        showStatus('Póster de evento (1080×1350 PNG) descargado.');
+        triggerDownload(blob, 'kalopsia-poster-' + currentTheme + '.png');
+        showStatus('Póster ' + (isRiso ? 'risografía' : 'fotocopia') + ' (1080×1350) descargado.');
       }
     }, 'image/png');
   }
 
-  // Event listeners
+  function downloadPosterPng() {
+    if (!currentQr) return;
+    const ready = document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve();
+    ready.then(function () {
+      drawPoster();
+    });
+  }
+
+  // Eventos
   urlInput.value = getDefaultUrl();
   urlInput.addEventListener('input', renderPreview);
   subtitleInput.addEventListener('input', renderPreview);
 
   themeButtons.forEach(function (btn) {
     btn.addEventListener('click', function () {
-      currentTheme = btn.getAttribute('data-theme') || 'dark';
+      currentTheme = btn.getAttribute('data-theme') || 'riso';
       themeButtons.forEach(function (b) {
-        b.classList.toggle('active', b === btn);
+        const isActive = b === btn;
+        b.classList.toggle('active', isActive);
+        b.setAttribute('aria-pressed', isActive ? 'true' : 'false');
       });
-      qrCard.classList.toggle('theme-dark', currentTheme === 'dark');
-      qrCard.classList.toggle('theme-light', currentTheme === 'light');
+      qrCard.classList.toggle('theme-riso', currentTheme === 'riso');
+      qrCard.classList.toggle('theme-copy', currentTheme === 'copy');
     });
   });
 
