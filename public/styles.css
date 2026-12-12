@@ -61,18 +61,10 @@ body::before {
   background-size: 5px 5px;
 }
 
-.flyer,
-.studio {
+.flyer {
   position: relative;
   z-index: 1;
   width: 100%;
-}
-
-/* ==========================================================================
-   Landing
-   ========================================================================== */
-
-.flyer {
   max-width: 560px;
   display: flex;
   flex-direction: column;
@@ -246,13 +238,7 @@ body::before {
   box-shadow: 2px 2px 0 var(--ink);
 }
 
-.link-block:focus-visible,
-.back-link:focus-visible,
-.qr-link:focus-visible,
-.btn-primary:focus-visible,
-.btn-secondary:focus-visible,
-.theme-btn:focus-visible,
-.field input:focus-visible {
+.link-block:focus-visible {
   outline: 3px solid var(--spot);
   outline-offset: 3px;
 }
@@ -328,348 +314,10 @@ body::before {
   text-align: center;
 }
 
-.qr-link {
-  font-family: var(--font-type);
-  font-size: 0.82rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--ink);
-  text-decoration: none;
-  padding: 7px 12px;
-  border: 2px solid var(--ink);
-  background: var(--paper);
-  box-shadow: 3px 3px 0 var(--ink);
-  transition:
-    transform 0.16s var(--ease),
-    box-shadow 0.16s var(--ease),
-    background-color 0.16s ease,
-    color 0.16s ease;
-}
-
-.qr-link:hover {
-  background: var(--ink);
-  color: var(--paper-sheet);
-  transform: translate(-1px, -1px);
-  box-shadow: 4px 4px 0 var(--ink);
-}
-
-.qr-link:active {
-  transform: translate(2px, 2px);
-  box-shadow: 1px 1px 0 var(--ink);
-}
-
 .colophon p {
   font-family: var(--font-type);
   font-size: 0.68rem;
   letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--ink-soft);
-}
-
-/* ==========================================================================
-   Estudio QR
-   ========================================================================== */
-
-.studio {
-  max-width: 1000px;
-  display: flex;
-  flex-direction: column;
-  gap: 26px;
-}
-
-.studio-top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 14px;
-  padding-bottom: 12px;
-  border-bottom: 1.5px solid var(--ink);
-}
-
-.stamp-small {
-  font-size: 0.9rem;
-  padding: 2px 9px 3px;
-}
-
-.back-link {
-  font-family: var(--font-type);
-  font-size: 0.76rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--ink);
-  text-decoration: none;
-  padding: 7px 11px;
-  border: 2px solid var(--ink);
-  background: var(--paper-sheet);
-  box-shadow: 3px 3px 0 var(--ink);
-  transition:
-    transform 0.16s var(--ease),
-    box-shadow 0.16s var(--ease),
-    background-color 0.16s ease;
-}
-
-.back-link:hover {
-  background: var(--paper-deep);
-  transform: translate(-1px, -1px);
-  box-shadow: 4px 4px 0 var(--ink);
-}
-
-.back-link:active {
-  transform: translate(2px, 2px);
-  box-shadow: 1px 1px 0 var(--ink);
-}
-
-.studio-head h1 {
-  font-family: var(--font-display);
-  font-weight: 400;
-  font-size: clamp(2.8rem, 8vw, 4.25rem);
-  line-height: 0.9;
-  text-transform: uppercase;
-  letter-spacing: 0.008em;
-  text-shadow: 0.03em 0.025em 0 var(--spot);
-}
-
-.studio-head p {
-  margin-top: 12px;
-  max-width: 58ch;
-  font-size: 1rem;
-  line-height: 1.55;
-  text-wrap: pretty;
-}
-
-.studio-grid {
-  display: grid;
-  grid-template-columns: 1.05fr 0.95fr;
-  gap: 24px;
-  align-items: start;
-}
-
-@media (max-width: 820px) {
-  .studio-grid {
-    grid-template-columns: 1fr;
-  }
-}
-
-.panel {
-  display: flex;
-  flex-direction: column;
-  gap: 18px;
-  padding: 20px;
-  background: var(--paper-sheet);
-  border: var(--edge) solid var(--ink);
-  box-shadow: var(--hard) var(--hard) 0 var(--ink);
-}
-
-.field {
-  display: flex;
-  flex-direction: column;
-  gap: 7px;
-}
-
-.field label,
-.label-text {
-  font-family: var(--font-type);
-  font-size: 0.76rem;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--ink);
-}
-
-.field input {
-  width: 100%;
-  padding: 12px 13px;
-  border: 2px solid var(--ink);
-  background: #fff;
-  color: var(--ink);
-  font-family: var(--font-body);
-  font-size: 0.95rem;
-  outline: none;
-  transition: box-shadow 0.16s var(--ease);
-}
-
-.field input::placeholder {
-  color: oklch(0.47 0 0);
-  opacity: 1;
-}
-
-.field input:focus-visible {
-  box-shadow: 4px 4px 0 var(--ink);
-}
-
-.hint {
-  font-size: 0.82rem;
-  line-height: 1.45;
-  color: var(--ink-soft);
-  max-width: 46ch;
-}
-
-.theme-toggle {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 10px;
-}
-
-.theme-btn {
-  padding: 11px 12px;
-  border: 2px solid var(--ink);
-  background: var(--paper);
-  color: var(--ink);
-  font-family: var(--font-type);
-  font-size: 0.74rem;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  cursor: pointer;
-  box-shadow: 3px 3px 0 var(--ink);
-  transition:
-    transform 0.15s var(--ease),
-    box-shadow 0.15s var(--ease),
-    background-color 0.15s ease,
-    color 0.15s ease;
-}
-
-.theme-btn:hover {
-  background: var(--paper-deep);
-}
-
-.theme-btn.active {
-  background: var(--spot);
-  color: #fff;
-  transform: translate(1px, 1px);
-  box-shadow: 2px 2px 0 var(--ink);
-}
-
-.actions {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  margin-top: 2px;
-}
-
-.btn-primary,
-.btn-secondary {
-  width: 100%;
-  padding: 14px 16px;
-  border: 2px solid var(--ink);
-  font-family: var(--font-body);
-  font-weight: 700;
-  font-size: 0.94rem;
-  letter-spacing: 0.01em;
-  cursor: pointer;
-  box-shadow: 5px 5px 0 var(--ink);
-  transition:
-    transform 0.16s var(--ease),
-    box-shadow 0.16s var(--ease),
-    background-color 0.16s ease,
-    color 0.16s ease;
-}
-
-.btn-primary {
-  background: var(--spot);
-  color: #fff;
-}
-
-.btn-secondary {
-  background: #fff;
-  color: var(--ink);
-}
-
-.btn-primary:hover,
-.btn-secondary:hover {
-  transform: translate(-1px, -1px);
-  box-shadow: 7px 7px 0 var(--ink);
-}
-
-.btn-primary:active,
-.btn-secondary:active {
-  transform: translate(2px, 2px);
-  box-shadow: 2px 2px 0 var(--ink);
-}
-
-.btn-secondary:hover {
-  background: var(--paper-deep);
-}
-
-.status {
-  min-height: 20px;
-  font-family: var(--font-type);
-  font-size: 0.76rem;
-  letter-spacing: 0.04em;
-  color: var(--spot-deep);
-}
-
-/* Vista previa */
-.preview {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 14px;
-  text-align: center;
-}
-
-.qr-sheet {
-  width: 100%;
-  max-width: 340px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 13px;
-  padding: 22px 20px 18px;
-  border: 3px solid var(--ink);
-  box-shadow: 7px 7px 0 var(--ink);
-  transition:
-    background-color 0.2s ease,
-    box-shadow 0.2s ease;
-}
-
-.qr-sheet.theme-riso {
-  background: var(--paper-sheet);
-}
-
-.qr-sheet.theme-copy {
-  background: #fff;
-}
-
-.qr-title {
-  font-family: var(--font-display);
-  font-size: 2rem;
-  line-height: 1;
-  letter-spacing: 0.03em;
-  text-transform: uppercase;
-}
-
-.theme-riso .qr-title {
-  text-shadow: 0.03em 0.025em 0 var(--spot);
-}
-
-.qr-sub {
-  font-family: var(--font-type);
-  font-size: 0.7rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--spot-deep);
-}
-
-.theme-copy .qr-sub {
-  color: var(--ink);
-}
-
-.qr-canvas-wrap {
-  padding: 12px;
-  background: #fff;
-  border: 2px solid var(--ink);
-}
-
-.qr-canvas-wrap canvas {
-  display: block;
-  width: 220px;
-  height: 220px;
-  image-rendering: pixelated;
-}
-
-.qr-foot {
-  font-family: var(--font-type);
-  font-size: 0.66rem;
-  letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--ink-soft);
 }
@@ -692,11 +340,7 @@ body::before {
 .cutout,
 .lede,
 .links > *,
-.colophon,
-.studio-top,
-.studio-head,
-.panel,
-.preview {
+.colophon {
   animation: press 0.5s var(--ease) both;
 }
 
@@ -706,9 +350,6 @@ body::before {
 .links > :nth-child(1) { animation-delay: 0.24s; }
 .links > :nth-child(2) { animation-delay: 0.3s; }
 .colophon { animation-delay: 0.36s; }
-.studio-head { animation-delay: 0.06s; }
-.panel { animation-delay: 0.12s; }
-.preview { animation-delay: 0.18s; }
 
 @media (prefers-reduced-motion: reduce) {
   *,
@@ -755,18 +396,5 @@ body::before {
 
   .link-arrow {
     font-size: 1.15rem;
-  }
-
-  .panel {
-    padding: 16px;
-  }
-
-  .qr-canvas-wrap {
-    padding: 10px;
-  }
-
-  .qr-canvas-wrap canvas {
-    width: min(220px, 54vw);
-    height: auto;
   }
 }

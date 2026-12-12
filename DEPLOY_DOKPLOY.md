@@ -1,12 +1,13 @@
 # Despliegue en VPS con Dokploy
 
-Guía para publicar la web estática de **Kalopsia** (landing + estudio de QR) en un VPS con [Dokploy](https://dokploy.com). La app corre en un contenedor Nginx **sin privilegios** escuchando en el puerto interno **8080**; Dokploy/Traefik se encarga del ruteo y del dominio.
+Guía para publicar la web estática de **Kalopsia** (landing de enlaces) en un VPS con [Dokploy](https://dokploy.com). La app corre en un contenedor Nginx **sin privilegios** escuchando en el puerto interno **8080**; Dokploy/Traefik se encarga del ruteo y del dominio.
 
 ## Estado del despliegue
 
 | Dato | Valor |
 | --- | --- |
-| URL pública | `https://kalopsia.codidevs.com` (landing) y `https://kalopsia.codidevs.com/qr` (generador de QR) |
+| URL pública | `https://kalopsia.codidevs.com` |
+| QR para imprimir | `qr/kalopsia-qr.png` y `qr/kalopsia-qr.svg` (se generan aparte, no se publican) |
 | Repositorio | `https://github.com/VxGM/kalopsia-qr` (rama `main`) |
 | App en Dokploy | Proyecto `CodidevsPage` → entorno `production` → app `Kalopsia` |
 | Puerto interno | `8080` (contenedor Nginx sin privilegios, usuario `101`) |
@@ -20,7 +21,7 @@ Guía para publicar la web estática de **Kalopsia** (landing + estudio de QR) e
 | Archivo | Rol |
 | --- | --- |
 | `Dockerfile` | Imagen `nginxinc/nginx-unprivileged:1.27-alpine`, copia `nginx.conf` + `public/`, healthcheck en `/health`. |
-| `nginx.conf` | Puerto `8080`, rutas limpias (`/qr` → `/qr.html`), `/health`, gzip, cache y cabeceras de seguridad (CSP con Google Fonts + `blob:`/`data:`). |
+| `nginx.conf` | Puerto `8080`, `/health`, gzip, cache y cabeceras de seguridad (CSP con Google Fonts + `data:` para el favicon). |
 | `docker-compose.yml` | Servicio `kalopsia-qr` con `expose: ["8080"]` (sin publicar puertos en el host), `restart: unless-stopped` y healthcheck. |
 | `.dockerignore` | Excluye `.git`, `*.md`, `node_modules`, `.env*`, etc. |
 
@@ -93,33 +94,29 @@ curl -i https://kalopsia.tudominio.com/health
 # 2. Landing con los botones de Spotify e Instagram
 curl -I https://kalopsia.tudominio.com/
 
-# 3. Ruta limpia del estudio de QR
-curl -I https://kalopsia.tudominio.com/qr
-
-# 4. Cabeceras de seguridad y cache
+# 3. Cabeceras de seguridad y cache
 curl -I https://kalopsia.tudominio.com/styles.css
 ```
 
 Resultado esperado:
 
 - `/health` → `HTTP/2 200`, `content-type: text/plain`, cuerpo `ok`.
-- `/` y `/qr` → `200` con `content-security-policy`, `x-frame-options: DENY`, `x-content-type-options: nosniff`.
-- `/qr` sirve `qr.html` sin redirección visible y sin listado de directorios.
-- `/assets/kalopsia-band.jpg` y `/vendor/qrcode.js` → `cache-control: public, max-age=31536000, immutable`.
-- HTML/CSS/JS → `cache-control: no-cache, must-revalidate` y `content-encoding: gzip` si el cliente envía `Accept-Encoding: gzip`.
+- `/` → `200` con `content-security-policy`, `x-frame-options: DENY`, `x-content-type-options: nosniff`.
+- `/assets/kalopsia-band.jpg` → `cache-control: public, max-age=31536000, immutable`.
+- HTML/CSS → `cache-control: no-cache, must-revalidate` y `content-encoding: gzip` si el cliente envía `Accept-Encoding: gzip`.
 
 En el panel de Dokploy el servicio debe aparecer como **Running / healthy** (el healthcheck consulta `http://127.0.0.1:8080/health` dentro del contenedor).
 
-## Paso 4 — Descargar el QR definitivo
+## Paso 4 — Imprimir el QR
 
-1. Abre `https://kalopsia.tudominio.com/qr`.
-2. En **URL de destino del QR** deja la URL por defecto (la del sitio) o escribe la que quieras que abra el escaneo.
-3. Elige el estilo (**Kalopsia Oscuro** o **Impresión B/N**) y el subtítulo del evento.
-4. Descarga:
-   - **Póster de Evento (PNG)** → 1080×1350 px, listo para flyers/redes.
-   - **Solo QR (PNG 1200×1200)** → para stickers o pantallas.
-   - **Solo QR (SVG Vector)** → para imprenta a cualquier tamaño.
-5. Escanea el QR descargado con el teléfono para confirmar que abre la landing antes de imprimir.
+El QR no se sirve desde la web. Se genera como archivo y se pega en Word:
+
+1. Usa `qr/kalopsia-qr.png` (1394×1394 px, 590 DPI) o `qr/kalopsia-qr.svg` (vectorial).
+2. En Word: **Insertar → Imágenes**. No recortes el borde blanco (zona de silencio).
+3. Imprime al **100%**, sin "ajustar a página". Con 4 cm escanea de cerca; para una hoja pegada en la pared, 6 cm o más.
+4. Escanea la hoja impresa con el teléfono para confirmar que abre la landing antes de pegar nada.
+
+Para apuntar el QR a otro dominio, regenera los archivos cambiando la URL en el script de generación.
 
 ## Actualizaciones y mantenimiento
 
@@ -130,7 +127,7 @@ En el panel de Dokploy el servicio debe aparecer como **Running / healthy** (el 
   curl -X POST "https://api.cloudflare.com/client/v4/zones/$ZONE_ID/purge_cache" \
     -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \
     -H "Content-Type: application/json" \
-    --data '{"files":["https://kalopsia.codidevs.com/styles.css","https://kalopsia.codidevs.com/qr.js"]}'
+    --data '{"files":["https://kalopsia.codidevs.com/styles.css"]}'
   ```
 
 - **Logs**: pestaña **Logs** de la aplicación (equivale a `docker logs app-transmit-haptic-panel-tqyo3c`).
@@ -142,7 +139,7 @@ En el panel de Dokploy el servicio debe aparecer como **Running / healthy** (el 
 ```bash
 docker build -t kalopsia-qr:test .
 docker run --rm -p 8080:8080 kalopsia-qr:test
-# Abre http://localhost:8080 y http://localhost:8080/qr
+# Abre http://localhost:8080
 ```
 
 Con Compose en local, comenta el bloque `networks:` del `docker-compose.yml` (la red `dokploy-network` solo existe en el VPS) y añade temporalmente `ports: ["8080:8080"]`.
@@ -152,7 +149,5 @@ Con Compose en local, comenta el bloque `networks:` del `docker-compose.yml` (la
 | Síntoma | Causa / solución |
 | --- | --- |
 | `502 Bad Gateway` en Traefik | El contenedor no está healthy o el **Container Port** no es `8080`. Revisa **Logs** y `curl` a `/health`. |
-| `404` en `/qr` | Se desplegó una imagen vieja sin el `nginx.conf` nuevo: fuerza **Deploy** con *rebuild*. |
 | Fuentes no cargan | La CSP solo permite `fonts.googleapis.com`/`fonts.gstatic.com`; no añadas CSP propia en Traefik que la sobrescriba. |
 | Certificado Let's Encrypt falla | DNS no apunta al VPS o los puertos 80/443 están cerrados. Corrige y pulsa **Deploy** de nuevo. |
-| Descargas PNG/SVG bloqueadas | La CSP debe mantener `blob:` en `img-src`/`worker-src` y `data:` en `img-src` (ya incluido en `nginx.conf`). |
