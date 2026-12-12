@@ -1,0 +1,27 @@
+services:
+  kalopsia-qr:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: kalopsia-qr:latest
+    container_name: kalopsia-qr
+    restart: unless-stopped
+    expose:
+      - "8080"
+    security_opt:
+      - no-new-privileges:true
+    healthcheck:
+      test: ["CMD", "wget", "--no-verbose", "--tries=1", "--spider", "http://127.0.0.1:8080/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+    networks:
+      - dokploy-network
+
+networks:
+  # Traefik (Dokploy) routes to this service over its shared network.
+  # Created by Dokploy during installation. For a local run without Dokploy,
+  # comment out this network and run `docker compose up` with published ports.
+  dokploy-network:
+    external: true

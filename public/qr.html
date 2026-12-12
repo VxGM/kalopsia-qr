@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>KALOPSIA — Generador de QR para Eventos</title>
+    <meta
+      name="description"
+      content="Genera y descarga el código QR oficial de Kalopsia en PNG, SVG o póster listo para imprimir en tu evento."
+    />
+    <meta name="theme-color" content="#070709" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700&family=Space+Mono:wght@400;700&family=Syne:wght@700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="stage-backdrop" aria-hidden="true"></div>
+    <div class="film-grain" aria-hidden="true"></div>
+
+    <main class="studio-shell">
+      <div class="studio-topbar">
+        <a class="back-link" href="/">← Ver página de enlaces</a>
+        <span class="studio-badge">KALOPSIA // QR STUDIO</span>
+      </div>
+
+      <header class="studio-heading">
+        <h1>QR para el Evento</h1>
+        <p>
+          Ingresa la URL pública donde desplegaste esta página en Dokploy (por defecto usa la URL
+          actual) y descarga el código QR en alta resolución para flyers, stickers o pantallas.
+        </p>
+      </header>
+
+      <section class="studio-grid">
+        <div class="panel">
+          <div class="field">
+            <label for="qr-url">URL de destino del QR</label>
+            <input
+              id="qr-url"
+              type="url"
+              placeholder="https://kalopsia.tudominio.com"
+              autocomplete="url"
+              spellcheck="false"
+            />
+            <p class="field-hint">
+              Al escanear este QR, el público abrirá la página de Kalopsia con los botones de
+              Spotify e Instagram.
+            </p>
+          </div>
+
+          <div class="field">
+            <label for="qr-subtitle">Subtítulo del evento (opcional)</label>
+            <input
+              id="qr-subtitle"
+              type="text"
+              maxlength="48"
+              value="EN VIVO · ESCANEA Y ESCUCHA"
+              placeholder="Ej: EN VIVO · SÁBADO 21:00"
+            />
+          </div>
+
+          <div class="field">
+            <label>Estilo visual del póster</label>
+            <div class="theme-toggle" role="group" aria-label="Tema del QR">
+              <button type="button" class="theme-btn active" data-theme="dark">
+                Kalopsia Oscuro
+              </button>
+              <button type="button" class="theme-btn" data-theme="light">
+                Impresión B/N
+              </button>
+            </div>
+          </div>
+
+          <div class="download-actions">
+            <button type="button" class="btn-primary" id="btn-download-poster">
+              Descargar Póster de Evento (PNG)
+            </button>
+            <button type="button" class="btn-secondary" id="btn-download-png">
+              Descargar Solo QR (PNG 1200×1200)
+            </button>
+            <button type="button" class="btn-secondary" id="btn-download-svg">
+              Descargar Solo QR (SVG Vector)
+            </button>
+          </div>
+
+          <p class="status-toast" id="status-toast" role="status" aria-live="polite"></p>
+        </div>
+
+        <div class="panel qr-preview-panel">
+          <div class="qr-card theme-dark" id="qr-card">
+            <div class="qr-card-title">KALOPSIA</div>
+            <div class="qr-card-sub" id="preview-subtitle">EN VIVO · ESCANEA Y ESCUCHA</div>
+            <div class="qr-canvas-wrap">
+              <canvas id="qr-canvas" width="220" height="220" aria-label="Vista previa del código QR"></canvas>
+            </div>
+            <div class="qr-card-footer">SPOTIFY · INSTAGRAM</div>
+          </div>
+          <p class="field-hint">
+            Corrección de errores nivel <strong>H (30%)</strong> para escaneo rápido incluso con
+            poca luz en conciertos.
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <script src="/vendor/qrcode.js"></script>
+    <script src="/qr.js"></script>
+  </body>
+</html>
