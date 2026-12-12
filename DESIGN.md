@@ -29,10 +29,10 @@ Mobile first: la base es el teléfono (320–479px, padding con safe-area insets
 - **Placa de logo**: contenedor rojo `#f20201` con el logo en `object-fit: cover` a `1424 / 332`, fundido con el fondo de la imagen.
 - **Tarjeta de jugador**: foto a `4 / 3` con filtro monocromo, marco de 1px, esquinas de HUD y etiqueta roja "P1".
 - **Fila de menú**: número Squada, icono, nombre y subtítulo; borde superior de 1px; al seleccionar se rellena de rojo con texto negro y esquina cortada.
-- **HUD**: línea superior con punto rojo palpitante y metadatos a la derecha.
+- **HUD**: línea superior con el metadato "Manta · EC" alineado a la derecha y regla de 1px.
 
 ## Motion
-Entrada escalonada desde abajo (`translate` + `clip-path`), 60–80ms entre filas, sin animar opacidad. Punto "live" con pulso suave. Hover de fila con desplazamiento de 2px. `prefers-reduced-motion` desactiva todo.
+Entrada escalonada desde abajo (`translate`), 60ms entre filas, sin animar opacidad. Hover de fila con desplazamiento de 2px. `prefers-reduced-motion` desactiva todo.
 
 ## Imagery
 Foto real `public/assets/Foto-Kalopsia.jpeg` en monocromo con `contrast(1.08)` y viñeta roja sutil. Logo real `public/assets/Logo-Kalopsia.jpeg` sobre placa roja.
