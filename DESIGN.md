@@ -23,7 +23,7 @@ Textos sobre rojo van en negro (4.6:1). El rojo sobre negro también pasa AA (4.
 Escala: HUD `0.68rem` con tracking `.18em`; título de canal `1.25rem`; números `1.9rem`. Cuerpo máximo 42ch.
 
 ## Layout
-Una columna, máx. 560px, centrada. Orden: HUD superior, placa del logo, tarjeta de jugador con la foto, línea de instrucción, menú de tres canales, pie. Espaciado fluido `clamp()`.
+Mobile first: la base es el teléfono (320–479px, padding con safe-area insets, filas de 72px) y desde 480px crecen tipografía, iconos y espaciado. Una columna, máx. 560px, centrada, con el mismo orden en todos los tamaños.
 
 ## Components
 - **Placa de logo**: contenedor rojo `#f20201` con el logo en `object-fit: cover` a `1424 / 332`, fundido con el fondo de la imagen.
